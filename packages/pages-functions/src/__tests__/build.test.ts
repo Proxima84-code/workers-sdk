@@ -173,4 +173,30 @@ describe("buildPagesFunctions", () => {
 		expect(result.metafile.inputs).toBeDefined();
 		expect(result.metafile.outputs).toBeDefined();
 	});
+
+	it("should preserve imported WASM as an external module", async ({
+		expect,
+	}) => {
+		const { functionsDir, outputDir } = setupFunctionsDir({
+			"index.ts": `
+				import wasm from "./module.wasm";
+				export const onRequest = () => new Response(wasm);
+			`,
+			"module.wasm": "wasm contents",
+		});
+
+		const result = await buildPagesFunctions({
+			functionsDirectory: functionsDir,
+			outputDirectory: outputDir,
+		});
+
+		expect(result.modules).toHaveLength(1);
+		expect(result.modules[0]).toMatchObject({
+			name: expect.stringMatching(/^[a-f0-9]{8}-module\.wasm$/),
+			type: "compiled-wasm",
+		});
+
+		const bundle = readFileSync(result.entryPointPath, "utf-8");
+		expect(bundle).toContain(`from "${result.modules[0]?.name}"`);
+	});
 });

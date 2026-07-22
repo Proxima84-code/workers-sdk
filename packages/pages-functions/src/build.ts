@@ -281,7 +281,7 @@ async function writeTemporaryRoutesModule(
 
 /**
  * Read a file, hash its contents, record it in `collectedModules`, and return
- * esbuild load-result JS that re-exports the hashed module name.
+ * an external esbuild resolution using the hashed module name.
  *
  * This is the shared implementation behind the WASM, text, and binary module
  * loaders inside the module-collector plugin.
@@ -289,13 +289,13 @@ async function writeTemporaryRoutesModule(
  * @param filePath - Absolute path to the module file on disk.
  * @param moduleType - The Workers upload type (`compiled-wasm`, `text`, or `buffer`).
  * @param collectedModules - Mutable array to push the collected module into.
- * @returns An esbuild `OnLoadResult` that re-exports the hashed module name.
+ * @returns An esbuild `OnResolveResult` that preserves an import of the hashed module name.
  */
 async function collectModule(
 	filePath: string,
 	moduleType: CollectedModule["type"],
 	collectedModules: CollectedModule[]
-): Promise<esbuild.OnLoadResult> {
+): Promise<esbuild.OnResolveResult> {
 	const { readFile } = await import("node:fs/promises");
 	const content = await readFile(filePath);
 	const hash = crypto
@@ -311,8 +311,8 @@ async function collectModule(
 		type: moduleType,
 	});
 	return {
-		contents: `export default ${moduleName};`,
-		loader: "js",
+		path: moduleName,
+		external: true,
 	};
 }
 
@@ -331,34 +331,30 @@ function createModuleCollectorPlugin(
 		name: "pages-functions-module-collector",
 		setup(build) {
 			// WASM modules
-			build.onResolve({ filter: /\.wasm(\?module)?$/ }, (args) => ({
-				path: resolve(args.resolveDir, args.path.replace(/\?module$/, "")),
-				namespace: "pages-functions-wasm",
-			}));
-			build.onLoad(
-				{ filter: /.*/, namespace: "pages-functions-wasm" },
-				async (args) =>
-					collectModule(args.path, "compiled-wasm", collectedModules)
+			build.onResolve({ filter: /\.wasm(\?module)?$/ }, async (args) =>
+				collectModule(
+					resolve(args.resolveDir, args.path.replace(/\?module$/, "")),
+					"compiled-wasm",
+					collectedModules
+				)
 			);
 
 			// Text modules
-			build.onResolve({ filter: /\.(txt|html|sql)$/ }, (args) => ({
-				path: resolve(args.resolveDir, args.path),
-				namespace: "pages-functions-text",
-			}));
-			build.onLoad(
-				{ filter: /.*/, namespace: "pages-functions-text" },
-				async (args) => collectModule(args.path, "text", collectedModules)
+			build.onResolve({ filter: /\.(txt|html|sql)$/ }, async (args) =>
+				collectModule(
+					resolve(args.resolveDir, args.path),
+					"text",
+					collectedModules
+				)
 			);
 
 			// Binary/data modules
-			build.onResolve({ filter: /\.bin$/ }, (args) => ({
-				path: resolve(args.resolveDir, args.path),
-				namespace: "pages-functions-data",
-			}));
-			build.onLoad(
-				{ filter: /.*/, namespace: "pages-functions-data" },
-				async (args) => collectModule(args.path, "buffer", collectedModules)
+			build.onResolve({ filter: /\.bin$/ }, async (args) =>
+				collectModule(
+					resolve(args.resolveDir, args.path),
+					"buffer",
+					collectedModules
+				)
 			);
 		},
 	};
