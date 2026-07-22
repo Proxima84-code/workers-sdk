@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { access, lstat, mkdtemp } from "node:fs/promises";
 import { cp } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import * as esbuild from "esbuild";
 import { toUrlPath } from "./paths";
 import {
@@ -303,8 +303,7 @@ async function collectModule(
 		.update(content)
 		.digest("hex")
 		.slice(0, 8);
-	const basename = filePath.split("/").pop();
-	const moduleName = `${hash}-${basename}`;
+	const moduleName = `${hash}-${basename(filePath)}`;
 	collectedModules.push({
 		name: moduleName,
 		content: new Uint8Array(content),
