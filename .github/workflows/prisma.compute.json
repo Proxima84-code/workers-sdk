@@ -1,0 +1,182 @@
+
+{
+  "region": "eu-west-3",
+  "apps": {
+    "additional-modules": {
+      "name": "additional-modules",
+      "root": "fixtures/additional-modules",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": "pnpm run build",
+        "outputDirectory": "."
+      }
+    },
+    "browser-run": {
+      "name": "browser-run",
+      "root": "fixtures/browser-run",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "container-app": {
+      "name": "container-app",
+      "root": "fixtures/container-app",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "d1-read-replication": {
+      "name": "d1-read-replication",
+      "root": "fixtures/d1-read-replication-app",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "d1-basic": {
+      "name": "d1-basic",
+      "root": "fixtures/d1-worker-app",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "durable-objects-exports-app": {
+      "name": "durable-objects-exports-app",
+      "root": "fixtures/durable-objects-exports-app",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "dynamic-worker-loading": {
+      "name": "dynamic-worker-loading",
+      "root": "fixtures/dynamic-worker-loading",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "worker-email": {
+      "name": "worker-email",
+      "root": "fixtures/email-worker",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "no-bundle-import": {
+      "name": "no-bundle-import",
+      "root": "fixtures/no-bundle-import",
+      "framework": "bun",
+      "entry": "src/index.js",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "secrets-store": {
+      "name": "secrets-store",
+      "root": "fixtures/secrets-store",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "unbound-durable-object": {
+      "name": "unbound-durable-object",
+      "root": "fixtures/unbound-durable-object",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "wildcard-modules": {
+      "name": "wildcard-modules",
+      "root": "fixtures/wildcard-modules",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": "pnpm run build",
+        "outputDirectory": "."
+      }
+    },
+    "worker-typescript": {
+      "name": "worker-typescript",
+      "root": "fixtures/worker-ts",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "worker-with-resources": {
+      "name": "worker-with-resources",
+      "root": "fixtures/worker-with-resources",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "workflow-multiple": {
+      "name": "workflow-multiple",
+      "root": "fixtures/workflow-multiple",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    },
+    "workflow-single": {
+      "name": "workflow-single",
+      "root": "fixtures/workflow",
+      "framework": "bun",
+      "entry": "src/index.ts",
+      "httpPort": 3000,
+      "build": {
+        "command": null,
+        "outputDirectory": "."
+      }
+    }
+  }
+}
